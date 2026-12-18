@@ -221,5 +221,112 @@ for(let i=0;i<24;i++){
 }
 </script>
 </body>
+
+<style>
+#family-music {
+  position: fixed;
+  right: 14px;
+  top: 45%;
+  z-index: 9999;
+  background: linear-gradient(145deg,#fff0fa,#eadcff);
+  color: #9b55a7;
+  padding: 13px;
+  border-radius: 22px;
+  box-shadow: 0 5px 25px #b77bc966;
+  text-align: center;
+  font-family: sans-serif;
+  animation: musicFloat 3s ease-in-out infinite;
+}
+#family-music button {
+  border: 0;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  background: #d99bdc;
+  color: white;
+  font-size: 20px;
+}
+#family-music small { display:block; margin-top:5px; }
+@keyframes musicFloat {
+  50% { transform: translateY(-10px); }
+}
+.family-heart {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  animation: heartRise 2.5s ease-out forwards;
+}
+@keyframes heartRise {
+  to { transform: translateY(-180px) rotate(25deg); opacity:0; }
+}
+</style>
+
+<div id="family-music">
+  <div>🎹 💗</div>
+  <button id="music-toggle">▶</button>
+  <small>Little Piano</small>
+</div>
+
+<script>
+(() => {
+  let ctx, timer, playing = false, note = 0;
+  const melody = [
+    [523.25,0.35],[659.25,0.35],[783.99,0.6],
+    [659.25,0.35],[587.33,0.35],[523.25,0.7],
+    [440,0.35],[523.25,0.35],[659.25,0.7],
+    [587.33,0.35],[523.25,0.35],[493.88,0.8]
+  ];
+
+  function playNote(freq, duration) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+duration);
+  }
+
+  function heart() {
+    const h = document.createElement("div");
+    h.className = "family-heart";
+    h.textContent = ["💗","💕","✨","💖"][Math.floor(Math.random()*4)];
+    h.style.left = (10+Math.random()*75)+"%";
+    h.style.bottom = "5px";
+    h.style.fontSize = "22px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2600);
+  }
+
+  const button = document.getElementById("music-toggle");
+
+  button.addEventListener("click", async () => {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    await ctx.resume();
+
+    if (playing) {
+      clearInterval(timer);
+      playing = false;
+      button.textContent = "▶";
+    } else {
+      playing = true;
+      button.textContent = "Ⅱ";
+      const next = () => {
+        const [freq,duration] = melody[note % melody.length];
+        playNote(freq,duration);
+        if (note % 3 === 0) heart();
+        note++;
+      };
+      next();
+      timer = setInterval(next,500);
+    }
+  });
+})();
+</script>
+
 </html>
 
