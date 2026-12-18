@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;overflow-x:hidden;
+ font-family:'Quicksand',sans-serif;color:#5c3a63;
+ background:linear-gradient(-45deg,#ffe6f2,#f3e0ff,#ffd6eb,#e4d4ff);
+ background-size:400% 400%;animation:bg 16s ease infinite;
+ display:flex;justify-content:center;align-items:center;
+ padding:28px 12px 40px;
+}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+#floating-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.orb1{width:300px;height:300px;background:#ffb3d9;top:-80px;left:-80px}
+.orb2{width:350px;height:350px;background:#d2b3ff;bottom:-100px;right:-80px}
+.container{position:relative;z-index:2;width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.header{animation:fade 1s both}
+.title{font-family:Fredoka,sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);background:linear-gradient(135deg,#d84b8e,#8f54db,#e05fa0);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{color:#7b5485;font-weight:600}
+.stage-card,.message-card{width:100%;background:#ffffff70;backdrop-filter:blur(16px);border:1.5px solid #ffffffc9;border-radius:30px;box-shadow:0 20px 50px #9b5fb52b;padding:28px 12px}
+.stage-card{overflow:hidden;animation:fade 1s .2s both}
+.bunny-svg-wrap{width:100%;max-width:820px;margin:auto}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.bunny{transform-box:fill-box;transform-origin:center bottom;animation:bounce 3.5s ease-in-out infinite;cursor:pointer}
+.bunny:nth-of-type(2){animation-delay:-.8s}
+@keyframes bounce{50%{transform:translateY(-7px)}}
+.name{font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;fill:#6d3b7d;text-anchor:middle}
+.pill{fill:#ffffffd9;stroke:#ffa5d4;stroke-width:1.5}
+.hint{font-size:13px;color:#7b5485;margin-top:10px;font-weight:600}
+.message-card{max-width:760px;padding:30px 22px;animation:fade 1s .4s both}
+.message-title{font-family:Fredoka,sans-serif;color:#c23d81;font-size:1.5rem;margin-bottom:14px}
+.message-text{line-height:1.85;font-size:1rem}
+.message-text p+p{margin-top:12px}
+.signature{margin-top:18px;color:#8f54db;font-family:Fredoka,sans-serif}
+.love-btn{margin-top:22px;border:0;border-radius:30px;padding:13px 26px;color:white;background:linear-gradient(135deg,#ff70a8,#a970f5);font:500 1rem Fredoka;cursor:pointer;box-shadow:0 10px 24px #d75faf55}
+.float-heart{position:absolute;bottom:-40px;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.sparkle{position:absolute;width:5px;height:5px;background:white;border-radius:50%;box-shadow:0 0 12px 4px white;animation:twinkle 3s infinite}
+@keyframes twinkle{50%{opacity:.2;transform:scale(.5)}}
+.burst{position:fixed;pointer-events:none;z-index:10;animation:burst 1s forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.stage-card{padding:20px 4px}.message-card{padding:24px 17px}.name{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<div id="floating-layer"></div>
+
+<main class="container">
+<header class="header">
+<h1 class="title">Our Little Family</h1>
+<p class="subtitle">Four hearts, one home, endless love</p>
+</header>
+
+<section class="stage-card">
+<div class="bunny-svg-wrap">
+<svg viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#fff8fc"/><stop offset="1" stop-color="#ffe1ef"/></linearGradient>
+<linearGradient id="purple" x2="0" y2="1"><stop stop-color="#fcf9ff"/><stop offset="1" stop-color="#e8dbff"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#dbe9ff"/></linearGradient>
+<linearGradient id="brown" x2="0" y2="1"><stop stop-color="#fffaf5"/><stop offset="1" stop-color="#f3e0d6"/></linearGradient>
+<linearGradient id="ear" x2="0" y2="1"><stop stop-color="#ffbcd8"/><stop offset="1" stop-color="#ff99c4"/></linearGradient>
+</defs>
+
+<ellipse cx="460" cy="355" rx="410" ry="30" fill="#f9c8e6" opacity=".35"/>
+
+<!-- Sini -->
+<g class="bunny" transform="translate(132 0)">
+<rect class="pill" x="-78" y="22" width="156" height="36" rx="18"/>
+<text class="name" x="0" y="47">Sini (Amma)</text>
+<ellipse cx="-24" cy="116" rx="17" ry="44" fill="url(#pink)" stroke="#e6c4d8" stroke-width="2" transform="rotate(-10 -24 116)"/>
+<ellipse cx="-24" cy="118" rx="9" ry="29" fill="url(#ear)"/>
+<ellipse cx="24" cy="116" rx="17" ry="44" fill="url(#pink)" stroke="#e6c4d8" stroke-width="2" transform="rotate(10 24 116)"/>
+<ellipse cx="24" cy="118" rx="9" ry="29" fill="url(#ear)"/>
+<g transform="translate(24 146)">
+<circle cx="-7" r="6" fill="#ff96c5"/><circle cx="7" r="6" fill="#ff96c5"/><circle cy="-7" r="6" fill="#ffb3d5"/><circle cy="7" r="6" fill="#ffb3d5"/><circle r="4" fill="#ffe799"/>
+</g>
+<ellipse cy="288" rx="54" ry="52" fill="url(#pink)" stroke="#e6c4d8" stroke-width="2"/>
+<path d="M-38 272Q0 258 38 272L46 326Q0 338 -46 326Z" fill="#ffcfe4"/>
+<ellipse cx="-22" cy="336" rx="18" ry="11" fill="#fff5fa"/><ellipse cx="22" cy="336" rx="18" ry="11" fill="#fff5fa"/>
+<ellipse cx="-52" cy="286" rx="14" ry="11" fill="#fff7fb"/>
+<ellipse cy="198" rx="58" ry="48" fill="url(#pink)" stroke="#e6c4d8" stroke-width="2"/>
+<ellipse cx="-30" cy="208" rx="11" ry="6" fill="#ff9ec7"/><ellipse cx="30" cy="208" rx="11" ry="6" fill="#ff9ec7"/>
+<circle cx="-20" cy="195" r="5.5" fill="#4f3354"/><circle cx="20" cy="195" r="5.5" fill="#4f3354"/>
+<ellipse cy="206" rx="5" ry="3.5" fill="#f082b0"/>
+<path d="M-8 213Q-4 218 0 212Q4 218 8 213" fill="none" stroke="#6e4466" stroke-width="2"/>
+</g>
+
+<!-- Pranav -->
+<g class="bunny" transform="translate(351 0)" style="animation-delay:-.8s">
+<rect class="pill" x="-74" y="22" width="148" height="36" rx="18"/>
+<text class="name" x="0" y="47">Pranav (Me)</text>
+<ellipse cx="-22" cy="122" rx="16" ry="42" fill="url(#purple)" stroke="#d3c0eb" stroke-width="2" transform="rotate(-12 -22 122)"/>
+<ellipse cx="-22" cy="124" rx="8" ry="27" fill="url(#ear)"/>
+<ellipse cx="22" cy="122" rx="16" ry="42" fill="url(#purple)" stroke="#d3c0eb" stroke-width="2" transform="rotate(12 22 122)"/>
+<ellipse cx="22" cy="124" rx="8" ry="27" fill="url(#ear)"/>
+<ellipse cy="291" rx="51" ry="49" fill="url(#purple)" stroke="#d3c0eb" stroke-width="2"/>
+<ellipse cy="298" rx="31" ry="30" fill="white" opacity=".72"/>
+<path d="M-36 244Q0 258 36 244Q38 256 0 266Q-38 256 -36 244Z" fill="#b78df5"/>
+<rect x="8" y="254" width="13" height="22" rx="6" fill="#a172eb" transform="rotate(10 8 254)"/>
+<ellipse cx="-20" cy="336" rx="17" ry="11" fill="#faf7ff"/><ellipse cx="20" cy="336" rx="17" ry="11" fill="#faf7ff"/>
+<ellipse cy="202" rx="56" ry="46" fill="url(#purple)" stroke="#d3c0eb" stroke-width="2"/>
+<ellipse cx="-28" cy="210" rx="11" ry="6" fill="#dca8ff"/><ellipse cx="28" cy="210" rx="11" ry="6" fill="#dca8ff"/>
+<circle cx="-20" cy="195" r="5.5" fill="#4f3354"/><circle cx="20" cy="195" r="5.5" fill="#4f3354"/>
+<ellipse cy="206" rx="5" ry="3.5" fill="#f082b0"/>
+<path d="M-8 213Q0 222 8 213" fill="none" stroke="#6e4466" stroke-width="2"/>
+</g>
+
+<!-- Siddharth -->
+<g class="bunny" transform="translate(570 0)" style="animation-delay:-1.6s">
+<rect class="pill" x="-85" y="22" width="170" height="36" rx="18"/>
+<text class="name" x="0" y="47">Siddharth</text>
+<ellipse cx="-23" cy="120" rx="17" ry="43" fill="url(#blue)" stroke="#c3d5ed" stroke-width="2" transform="rotate(-10 -23 120)"/>
+<ellipse cx="-23" cy="122" rx="8" ry="28" fill="url(#ear)"/>
+<ellipse cx="23" cy="120" rx="17" ry="43" fill="url(#blue)" stroke="#c3d5ed" stroke-width="2" transform="rotate(10 23 120)"/>
+<ellipse cx="23" cy="122" rx="8" ry="28" fill="url(#ear)"/>
+<ellipse cy="291" rx="52" ry="49" fill="url(#blue)" stroke="#c3d5ed" stroke-width="2"/>
+<ellipse cy="299" rx="30" ry="29" fill="white" opacity=".7"/>
+<path d="M-38 249Q0 259 38 249L34 261Q0 271 -34 261Z" fill="#83b8ef"/>
+<ellipse cx="-20" cy="336" rx="17" ry="11" fill="#f4f9ff"/><ellipse cx="20" cy="336" rx="17" ry="11" fill="#f4f9ff"/>
+<ellipse cy="201" rx="57" ry="47" fill="url(#blue)" stroke="#c3d5ed" stroke-width="2"/>
+<ellipse cx="-29" cy="209" rx="11" ry="6" fill="#a9c8f5"/><ellipse cx="29" cy="209" rx="11" ry="6" fill="#a9c8f5"/>
+<circle cx="-20" cy="195" r="5.5" fill="#4f3354"/><circle cx="20" cy="195" r="5.5" fill="#4f3354"/>
+<ellipse cy="206" rx="5" ry="3.5" fill="#f082b0"/>
+<path d="M-8 213Q0 221 8 213" fill="none" stroke="#6e4466" stroke-width="2"/>
+</g>
+
+<!-- Manoj -->
+<g class="bunny" transform="translate(789 0)" style="animation-delay:-2.4s">
+<rect class="pill" x="-78" y="22" width="156" height="36" rx="18"/>
+<text class="name" x="0" y="47">Manoj (Achan)</text>
+<ellipse cx="-23" cy="116" rx="17" ry="44" fill="url(#brown)" stroke="#dec5ba" stroke-width="2" transform="rotate(-10 -23 116)"/>
+<ellipse cx="-23" cy="118" rx="9" ry="29" fill="url(#ear)"/>
+<ellipse cx="23" cy="116" rx="17" ry="44" fill="url(#brown)" stroke="#dec5ba" stroke-width="2" transform="rotate(10 23 116)"/>
+<ellipse cx="23" cy="118" rx="9" ry="29" fill="url(#ear)"/>
+<ellipse cy="288" rx="54" ry="52" fill="url(#brown)" stroke="#dec5ba" stroke-width="2"/>
+<path d="M-38 272Q0 258 38 272L46 326Q0 338 -46 326Z" fill="#ead1c4"/>
+<ellipse cx="-22" cy="336" rx="18" ry="11" fill="#fffaf5"/><ellipse cx="22" cy="336" rx="18" ry="11" fill="#fffaf5"/>
+<ellipse cy="196" rx="59" ry="48" fill="url(#brown)" stroke="#dec5ba" stroke-width="2"/>
+<ellipse cx="-30" cy="206" rx="11" ry="6" fill="#ffa3b8"/><ellipse cx="30" cy="206" rx="11" ry="6" fill="#ffa3b8"/>
+<circle cx="-20" cy="193" r="5.5" fill="#4f3354"/><circle cx="20" cy="193" r="5.5" fill="#4f3354"/>
+<path d="M-16 212Q-8 206 0 211Q8 206 16 212" fill="none" stroke="#9e766b" stroke-width="2.4"/>
+<ellipse cy="204" rx="5" ry="3.5" fill="#e689a0"/>
+<path d="M-8 216Q0 223 8 216" fill="none" stroke="#6e4466" stroke-width="2"/>
+</g>
+</svg>
+</div>
+<p class="hint">Tap any bunny to send a shower of love ✨</p>
+</section>
+
+<section class="message-card">
+<h2 class="message-title">Forever Side by Side ♥</h2>
+<div class="message-text">
+<p>In a world that moves so fast and changes every day, there is one place that always feels soft, safe, and warm — right here with the four of us holding hands.</p>
+<p>To <strong>Amma</strong>, for being the heartbeat of our home and filling our lives with gentle love. To <strong>Achan</strong>, for being our steady strength and safe shelter. To <strong>Chettan</strong>, for walking beside me through every laugh, dream, and storm.</p>
+<p>No matter where life takes us or how far we wander, we will always belong to this little circle of love. Four souls, one family, forever grateful for each other.</p>
+</div>
+<p class="signature">With all my love, always — Pranav</p>
+<button class="love-btn" id="sendLoveBtn">Send Love to Our Family ♥</button>
+</section>
+</main>
+
+<script>
+const layer=document.getElementById('floating-layer');
+const symbols=['♥','♡','💕','💖','💗','✨'];
+
+function heart(){
+ const h=document.createElement('div');
+ h.className='float-heart';
+ h.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ h.style.left=Math.random()*98+'vw';
+ h.style.fontSize=(14+Math.random()*18)+'px';
+ h.style.color=Math.random()>.5?'#ff6fa8':'#b275f5';
+ const duration=7+Math.random()*6;
+ h.style.animationDuration=duration+'s';
+ layer.appendChild(h);
+ setTimeout(()=>h.remove(),duration*1000);
+}
+function burst(x,y,count=18){
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span');
+  el.className='burst';
+  el.textContent=i%4===0?'✨':'♥';
+  el.style.left=x+'px';el.style.top=y+'px';
+  const angle=Math.PI*2*i/count;
+  const distance=60+Math.random()*100;
+  el.style.setProperty('--x',Math.cos(angle)*distance+'px');
+  el.style.setProperty('--y',Math.sin(angle)*distance+'px');
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1100);
+ }
+}
+document.querySelectorAll('.bunny').forEach(b=>{
+ b.addEventListener('click',e=>burst(e.clientX,e.clientY));
+});
+document.getElementById('sendLoveBtn').addEventListener('click',e=>{
+ const r=e.currentTarget.getBoundingClientRect();
+ burst(r.left+r.width/2,r.top+r.height/2,28);
+ for(let i=0;i<8;i++)setTimeout(heart,i*150);
+});
+for(let i=0;i<12;i++)setTimeout(heart,i*400);
+setInterval(heart,800);
+
+for(let i=0;i<24;i++){
+ const s=document.createElement('div');
+ s.className='sparkle';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.animationDelay=Math.random()*3+'s';
+ layer.appendChild(s);
+}
+</script>
+</body>
+</html>
+
